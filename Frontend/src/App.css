@@ -1,0 +1,542 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #09090b;
+  color: #e4e4e7;
+  overflow: hidden;
+}
+
+/* App Shell */
+/* .app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.08), transparent 40%),
+              radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.06), transparent 40%),
+              #09090b;
+} */
+ /* App Shell with subtle dot-grid + ambient glow */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: #09090d;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 60% 50% at 15% 0%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 85% 100%, rgba(139, 92, 246, 0.12), transparent 60%);
+  background-size:
+    24px 24px,
+    100% 100%,
+    100% 100%;
+}
+
+/* Top Navbar */
+.navbar {
+  height: 54px;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: rgba(9, 9, 11, 0.75);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  color: #f4f4f5;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.7);
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background-color: rgba(34, 197, 94, 0.1);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.status-pill.busy {
+  background-color: rgba(168, 85, 247, 0.12);
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.25);
+}
+
+/* Main Split Layout */
+/* main {
+  flex: 1;
+  min-height: 0;
+  padding: 1.25rem;
+  display: flex;
+  gap: 1.25rem;
+} */
+
+main {
+  flex: 1;
+  min-height: 0;
+  padding: 1.25rem;
+  display: flex;
+  gap: 1.25rem;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+}
+/* Shared Panel Style */
+.panel {
+  height: 100%;
+  flex-basis: 50%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background-color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Panel Header Bar */
+.panel-header {
+  height: 44px;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #18181b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #a1a1aa;
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+  margin-right: 4px;
+}
+
+.window-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #3f3f46;
+}
+
+.window-dots span:nth-child(1) { background-color: #ef4444; opacity: 0.75; }
+.window-dots span:nth-child(2) { background-color: #f59e0b; opacity: 0.75; }
+.window-dots span:nth-child(3) { background-color: #22c55e; opacity: 0.75; }
+
+.ghost-btn {
+  background: transparent;
+  color: #a1a1aa;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ghost-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #f4f4f5;
+}
+
+/* Left Code Editor Body */
+.editor-wrapper {
+  flex: 1;
+  overflow: auto;
+  background-color: #0d0d10;
+  padding-bottom: 4.5rem; /* room for floating button */
+}
+
+.editor-wrapper textarea,
+.editor-wrapper pre {
+  outline: none;
+  min-height: 100%;
+}
+
+/* Review Button */
+.review-btn {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.review-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+  filter: brightness(1.08);
+}
+
+.review-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.review-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Right Review Body */
+.review-body {
+  flex: 1;
+  padding: 1.5rem 1.75rem;
+  overflow-y: auto;
+  text-align: left;
+  line-height: 1.7;
+  font-size: 0.92rem;
+  color: #d4d4d8;
+}
+
+.review-body h1,
+.review-body h2,
+.review-body h3,
+.review-body h4 {
+  color: #f4f4f5;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.review-body h1:first-child,
+.review-body h2:first-child,
+.review-body h3:first-child,
+.review-body p:first-child {
+  margin-top: 0;
+}
+
+.review-body p {
+  margin-bottom: 0.9rem;
+}
+
+.review-body ul,
+.review-body ol {
+  margin-left: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.review-body li {
+  margin-bottom: 0.5rem;
+}
+
+.review-body strong {
+  color: #fafafa;
+  font-weight: 600;
+}
+
+/* Inline code badges */
+.review-body :not(pre) > code {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82em;
+  background-color: rgba(99, 102, 241, 0.12);
+  color: #c4b5fd;
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+/* Fenced Code Blocks (fixed whitespace) */
+.review-body pre {
+  background-color: #09090b !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin: 0.9rem 0 1.2rem;
+  overflow-x: auto;
+  white-space: pre !important;
+}
+
+.review-body pre code {
+  display: block;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  white-space: pre !important;
+  background: transparent;
+}
+
+/* Empty & Loading States */
+.empty-state {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  color: #71717a;
+}
+
+.empty-state .icon {
+  font-size: 1.6rem;
+  opacity: 0.8;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid rgba(139, 92, 246, 0.2);
+  border-top-color: #8b5cf6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Subtle Scrollbars */
+.editor-wrapper::-webkit-scrollbar,
+.review-body::-webkit-scrollbar,
+.review-body pre::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.editor-wrapper::-webkit-scrollbar-track,
+.review-body::-webkit-scrollbar-track,
+.review-body pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editor-wrapper::-webkit-scrollbar-thumb,
+.review-body::-webkit-scrollbar-thumb,
+.review-body pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.editor-wrapper::-webkit-scrollbar-thumb:hover,
+.review-body::-webkit-scrollbar-thumb:hover,
+.review-body pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Stack cleanly on small screens */
+@media (max-width: 900px) {
+  main {
+    flex-direction: column;
+  }
+  .panel {
+    flex-basis: 50%;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-select {
+  background-color: #09090b;
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.lang-select:hover,
+.lang-select:focus {
+  border-color: rgba(139, 92, 246, 0.6);
+}
+
+/* Better editor layout */
+.editor-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Better focus visibility */
+.ghost-btn:focus-visible,
+.review-btn:focus-visible,
+.lang-select:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* Smooth panel transitions */
+.panel {
+  transition: border-color 0.2s ease;
+}
+
+.panel:focus-within {
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+/* Prevent long code lines from breaking layout */
+.review-body pre {
+  max-width: 100%;
+}
+
+/* =========================================================
+   PrismJS Dark Theme Override (Matches #0f0f14 & #09090d)
+   Place this AFTER importing any default PrismJS theme CSS.
+   ========================================================= */
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #e4e4e7;
+  background: transparent !important;
+  text-shadow: none !important;
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+/* Keep the left editor seamless against #0f0f14 */
+.editor-wrapper pre[class*="language-"],
+.editor-wrapper code[class*="language-"] {
+  background: transparent !important;
+}
+
+/* Keep fenced code blocks in the right review recessed on #09090d */
+.review-body pre[class*="language-"] {
+  background: #09090d !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+/* Remove harsh selection highlight from default Prism themes */
+code[class*="language-"] ::selection,
+pre[class*="language-"] ::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: #fafafa;
+}
+
+/* --- Syntax Token Palette (Tuned for #0f0f14) --- */
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6b7280; /* muted slate */
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #9ca3af;
+}
+
+.token.namespace {
+  opacity: 0.8;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #fb7185; /* soft rose */
+}
+
+.token.boolean,
+.token.number {
+  color: #fbbf24; /* warm amber */
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #4ade80; /* clean emerald */
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #67e8f9; /* subtle cyan */
+  background: transparent !important;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #c084fc; /* violet — matches your UI accent */
+  font-weight: 500;
+}
+
+.token.function,
+.token.class-name {
+  color: #60a5fa; /* crisp sky blue */
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #fcd34d;
+}
+
+.token.important,
+.token.bold {
+  font-weight: 600;
+}
+
+.token.italic {
+  font-style: italic;
+}
