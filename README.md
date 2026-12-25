@@ -28,13 +28,13 @@ CodeLens AI is an AI-powered code review application that helps developers analy
 ## Screenshots
 
 ### Application Interface
-![Application Interface](Frontend/screenshots/image-1.png)
+![Application Interface](./screenshots/image-1.png)
 
 ### Code Review
-![Code Review](Frontend/screenshots/image-2.png)
+![Code Review](./screenshots/image-2.png)
 
 ### Review Results
-![Review Results](Frontend/screenshots/image.png)
+![Review Results](./screenshots/image.png)
 
 ## Getting Started
 
